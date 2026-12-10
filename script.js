@@ -1,201 +1,191 @@
-const openEnvelopeBtn = document.getElementById("open-envelope-btn");
-const envelopeScreen = document.getElementById("envelope-screen");
-const inviteScreen = document.getElementById("invite-screen");
-const yesBtn = document.getElementById("yes-btn");
-const noBtn = document.getElementById("no-btn");
-const actionButtons = document.getElementById("action-buttons");
-const confirmedBox = document.getElementById("confirmed-box");
-const resetBtn = document.getElementById("reset-btn");
+document.addEventListener('DOMContentLoaded', () => {
+  const body = document.body;
+  const sceneBallet = document.getElementById('sceneBallet');
+  const scenePhysio = document.getElementById('scenePhysio');
+  const btnBallet = document.getElementById('btnBallet');
+  const btnPhysio = document.getElementById('btnPhysio');
+  const btnReplay = document.getElementById('btnReplay');
+  const actBadge = document.getElementById('actBadge');
 
-// Personalize os dados da viagem aqui:
-const tripConfig = {
-  origin: "Florianópolis",
-  destination: "Gramado",
-  date: "19 a 22 de Dezembro",
-  guest: "Você",
-  // Data de início da viagem (dia 19 de dezembro de 2026 às 00:00)
-  targetDate: "2026-12-19T00:00:00",
-  // Coloque seu número com 55 + DDD + número (apenas dígitos, sem espaços ou traços)
-  whatsappNumber: "5548988791458",
-  whatsappYesMessage:
-    "Eu topo! Pode confirmar meu lugar nessa viagem para Gramado!",
-  whatsappNoMessage:
-    "Oi! Vi o convite para Gramado, mas dessa vez não vou conseguir ir.",
-  message:
-    "Prepare as malas! Separei esses dias para curtirmos juntos, conhecermos lugares incríveis em Gramado e criarmos memórias inesquecíveis. Topa embarcar nessa para realizar o seu sonho de ir para lá?"
-};
+  // Elementos de edição
+  const editToggle = document.getElementById('editToggle');
+  const editorModal = document.getElementById('editorModal');
+  const closeEditor = document.getElementById('closeEditor');
+  const editorForm = document.getElementById('editorForm');
+  const resetDefault = document.getElementById('resetDefault');
 
-function applyTripConfig() {
-  document.getElementById("origin-text").textContent = tripConfig.origin;
-  document.getElementById("destination-text").textContent = tripConfig.destination;
-  document.getElementById("date-text").textContent = tripConfig.date;
-  document.getElementById("guest-text").textContent = tripConfig.guest;
-  document.getElementById("message-text").textContent = tripConfig.message;
-}
+  const displayRecipient = document.getElementById('displayRecipient');
+  const displaySubtitle = document.getElementById('displaySubtitle');
+  const displayMessage = document.getElementById('displayMessage');
+  const displaySignature = document.getElementById('displaySignature');
 
-applyTripConfig();
+  const inputRecipient = document.getElementById('inputRecipient');
+  const inputSubtitle = document.getElementById('inputSubtitle');
+  const inputMessage = document.getElementById('inputMessage');
+  const inputSignature = document.getElementById('inputSignature');
 
-// Abre o convite
-openEnvelopeBtn.addEventListener("click", () => {
-  envelopeScreen.classList.remove("active");
-  inviteScreen.classList.add("active");
-});
+  const DEFAULT_DATA = {
+    recipient: 'Para Lari Fonseca',
+    subtitle: 'Da disciplina do palco à arte de transformar vidas',
+    message:
+      'Quem conhece a arte do ballet sabe que cada movimento leve exige força, disciplina, dedicação e muito treino. Hoje, você leva essa mesma sensibilidade para a fisioterapia ajudando outras pessoas a reencontrarem o próprio equilíbrio, o movimento e a liberdade, fazendo o que você mais gosta. Sei que às vezes podem aparecer dias difíceis tanto no ballet quanto na sua faculdade, mas saiba que você vai sempre passar de cabeça erguida por eles, pois tem amor e brilho no olhar pelos caminhos que escolheu trilhar. Também não posso esquecer do seu serviço, onde entrou sem experiência e nervosa, e hoje já sabe bastante coisa e tem uma admiração gigante lá dentro. Que nunca falte brilho nos seus passos nem propósito nas suas mãos! Te amo e tenho muito orgulho de você por ter finalizado mais um ano de faculdade, ballet e serviço.',
+    signature: 'Com admiração e carinho João Victor✨'
+  };
 
-// Monta o link do WhatsApp com mensagem personalizada
-function getWhatsAppUrl(customMessage) {
-  const text = encodeURIComponent(customMessage);
-  return `https://wa.me/${tripConfig.whatsappNumber}?text=${text}`;
-}
+  let currentScene = 'ballet';
+  let autoTransitionTimer = null;
 
-// Botão "Bora! Eu topo" -> confirma presença + confetes + abre WhatsApp
-yesBtn.addEventListener("click", () => {
-  actionButtons.classList.add("hidden");
-  confirmedBox.classList.remove("hidden");
+  // Alternância entre Bailarina e Fisioterapeuta
+  function setScene(scene) {
+    currentScene = scene;
 
-  const titleEl = confirmedBox.querySelector("h3");
-  const descEl = confirmedBox.querySelector("p");
-  if (titleEl) titleEl.textContent = "Partiu! Assento confirmado 🎉";
-  if (descEl) descEl.textContent = "Já estou contando os dias para essa aventura com você.";
-
-  startConfetti();
-
-  const waUrl = getWhatsAppUrl(tripConfig.whatsappYesMessage);
-
-  if (!document.getElementById("wa-fallback-btn")) {
-    const waLink = document.createElement("a");
-    waLink.id = "wa-fallback-btn";
-    waLink.href = waUrl;
-    waLink.target = "_blank";
-    waLink.rel = "noopener noreferrer";
-    waLink.className = "btn btn-yes";
-    waLink.style.display = "inline-block";
-    waLink.style.marginTop = "12px";
-    waLink.style.textDecoration = "none";
-    waLink.textContent = "Confirmar no WhatsApp 💬";
-    confirmedBox.insertBefore(waLink, resetBtn);
-  } else {
-    const existingLink = document.getElementById("wa-fallback-btn");
-    existingLink.href = waUrl;
-    existingLink.textContent = "Confirmar no WhatsApp 💬";
-  }
-
-  setTimeout(() => {
-    window.location.href = waUrl;
-  }, 1500);
-});
-
-// Botão "Não posso ir" -> clique normal e opcionalmente abre WhatsApp
-noBtn.addEventListener("click", () => {
-  actionButtons.classList.add("hidden");
-  confirmedBox.classList.remove("hidden");
-
-  const titleEl = confirmedBox.querySelector("h3");
-  const descEl = confirmedBox.querySelector("p");
-  if (titleEl) titleEl.textContent = "Resposta registrada";
-  if (descEl) descEl.textContent = "Tudo bem, fica para uma próxima! Se quiser avisar por mensagem:";
-
-  const waUrl = getWhatsAppUrl(tripConfig.whatsappNoMessage);
-
-  if (!document.getElementById("wa-fallback-btn")) {
-    const waLink = document.createElement("a");
-    waLink.id = "wa-fallback-btn";
-    waLink.href = waUrl;
-    waLink.target = "_blank";
-    waLink.rel = "noopener noreferrer";
-    waLink.className = "btn btn-no";
-    waLink.style.display = "inline-block";
-    waLink.style.marginTop = "12px";
-    waLink.style.textDecoration = "none";
-    waLink.textContent = "Avisar no WhatsApp 💬";
-    confirmedBox.insertBefore(waLink, resetBtn);
-  } else {
-    const existingLink = document.getElementById("wa-fallback-btn");
-    existingLink.href = waUrl;
-    existingLink.textContent = "Avisar no WhatsApp 💬";
-  }
-});
-
-resetBtn.addEventListener("click", () => {
-  confirmedBox.classList.add("hidden");
-  actionButtons.classList.remove("hidden");
-});
-
-// Contador regressivo até o dia 19
-function startCountdown() {
-  const target = new Date(tripConfig.targetDate).getTime();
-  const countdownEl = document.getElementById("countdown");
-  const daysEl = document.getElementById("cd-days");
-  const hoursEl = document.getElementById("cd-hours");
-  const minutesEl = document.getElementById("cd-minutes");
-  const secondsEl = document.getElementById("cd-seconds");
-
-  if (!countdownEl || !daysEl || !hoursEl || !minutesEl || !secondsEl) return;
-
-  function update() {
-    const now = Date.now();
-    const diff = target - now;
-
-    if (diff <= 0) {
-      countdownEl.innerHTML =
-        '<p style="grid-column: 1 / -1; color: #4ade80; font-weight: 700;">Chegou o grande dia! Boa viagem 🚗</p>';
-      clearInterval(timer);
-      return;
+    if (scene === 'ballet') {
+      body.classList.remove('scene-physio');
+      body.classList.add('scene-ballet');
+      sceneBallet.classList.add('active');
+      scenePhysio.classList.remove('active');
+      btnBallet.classList.add('active');
+      btnPhysio.classList.remove('active');
+      actBadge.textContent = 'Ato I • A Leveza da Dança';
+    } else {
+      body.classList.remove('scene-ballet');
+      body.classList.add('scene-physio');
+      scenePhysio.classList.add('active');
+      sceneBallet.classList.remove('active');
+      btnPhysio.classList.add('active');
+      btnBallet.classList.remove('active');
+      actBadge.textContent = 'Ato II • A Arte de Cuidar';
     }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    daysEl.textContent = String(days).padStart(2, "0");
-    hoursEl.textContent = String(hours).padStart(2, "0");
-    minutesEl.textContent = String(minutes).padStart(2, "0");
-    secondsEl.textContent = String(seconds).padStart(2, "0");
   }
 
-  update();
-  const timer = setInterval(update, 1000);
-}
+  function startAutoStory() {
+    clearTimeout(autoTransitionTimer);
+    setScene('ballet');
+    autoTransitionTimer = setTimeout(() => {
+      setScene('physio');
+    }, 5500);
+  }
 
-startCountdown();
+  btnBallet.addEventListener('click', () => {
+    clearTimeout(autoTransitionTimer);
+    setScene('ballet');
+  });
 
-// Efeito de confete no canvas
-function startConfetti() {
-  const canvas = document.getElementById("confetti-canvas");
-  if (!canvas) return;
+  btnPhysio.addEventListener('click', () => {
+    clearTimeout(autoTransitionTimer);
+    setScene('physio');
+  });
 
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  btnReplay.addEventListener('click', () => {
+    startAutoStory();
+  });
 
-  const colors = ["#f97316", "#4ade80", "#38bdf8", "#facc15", "#f472b6"];
-  const pieces = Array.from({ length: 90 }, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * -canvas.height,
-    size: Math.random() * 8 + 4,
-    speedY: Math.random() * 3 + 2,
-    speedX: Math.random() * 2 - 1,
-    color: colors[Math.floor(Math.random() * colors.length)]
-  }));
+  // Persistência e Edição
+  function loadSavedData() {
+    const saved = localStorage.getItem('lari_motivation_v1');
+    const data = saved ? JSON.parse(saved) : DEFAULT_DATA;
 
-  let frames = 0;
+    displayRecipient.textContent = data.recipient;
+    displaySubtitle.textContent = data.subtitle;
+    displayMessage.textContent = data.message;
+    displaySignature.textContent = data.signature;
 
-  function draw() {
+    inputRecipient.value = data.recipient;
+    inputSubtitle.value = data.subtitle;
+    inputMessage.value = data.message;
+    inputSignature.value = data.signature;
+  }
+
+  editToggle.addEventListener('click', () => {
+    editorModal.classList.add('open');
+    editorModal.setAttribute('aria-hidden', 'false');
+  });
+
+  closeEditor.addEventListener('click', () => {
+    editorModal.classList.remove('open');
+    editorModal.setAttribute('aria-hidden', 'true');
+  });
+
+  editorModal.addEventListener('click', (e) => {
+    if (e.target === editorModal) {
+      editorModal.classList.remove('open');
+      editorModal.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  editorForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const updated = {
+      recipient: inputRecipient.value.trim() || DEFAULT_DATA.recipient,
+      subtitle: inputSubtitle.value.trim() || DEFAULT_DATA.subtitle,
+      message: inputMessage.value.trim() || DEFAULT_DATA.message,
+      signature: inputSignature.value.trim() || DEFAULT_DATA.signature
+    };
+    localStorage.setItem('lari_motivation_v1', JSON.stringify(updated));
+    loadSavedData();
+    editorModal.classList.remove('open');
+    editorModal.setAttribute('aria-hidden', 'true');
+  });
+
+  resetDefault.addEventListener('click', () => {
+    localStorage.removeItem('lari_motivation_v1');
+    loadSavedData();
+  });
+
+  // Partículas sutis no fundo
+  const canvas = document.getElementById('particlesCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createParticles() {
+    particles = Array.from({ length: 34 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 0.8,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -Math.random() * 0.45 - 0.15,
+      alpha: Math.random() * 0.55 + 0.2
+    }));
+  }
+
+  function animateParticles() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach((p) => {
-      p.y += p.speedY;
-      p.x += p.speedX;
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+    const color = currentScene === 'ballet' ? '244, 114, 182' : '34, 211, 238';
+
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.y < -10) {
+        p.y = canvas.height + 10;
+        p.x = Math.random() * canvas.width;
+      }
+      if (p.x < -10) p.x = canvas.width + 10;
+      if (p.x > canvas.width + 10) p.x = -10;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${color}, ${p.alpha})`;
+      ctx.fill();
     });
 
-    frames++;
-    if (frames < 180) {
-      requestAnimationFrame(draw);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
+    requestAnimationFrame(animateParticles);
   }
 
-  draw();
-}
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    createParticles();
+  });
+
+  // Inicialização
+  loadSavedData();
+  resizeCanvas();
+  createParticles();
+  animateParticles();
+  startAutoStory();
+});

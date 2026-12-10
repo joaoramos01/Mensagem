@@ -1,11 +1,29 @@
 :root {
-  --bg-dark: #0f172a;
-  --bg-card: #1e293b;
+  --bg-dark: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.72);
+  --card-border: rgba(255, 255, 255, 0.1);
   --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #f9c816;
-  --accent-hover: #f9c816;
-  --border: rgba(255, 255, 255, 0.12);
+  --text-muted: #cbd5e1;
+
+  /* Tema Bailarina */
+  --ballet-primary: #f472b6;
+  --ballet-secondary: #c084fc;
+  --ballet-glow: rgba(244, 114, 182, 0.25);
+
+  /* Tema Fisioterapeuta */
+  --physio-primary: #22d3ee;
+  --physio-secondary: #2dd4bf;
+  --physio-glow: rgba(34, 211, 238, 0.25);
+
+  --active-primary: var(--ballet-primary);
+  --active-secondary: var(--ballet-secondary);
+  --active-glow: var(--ballet-glow);
+}
+
+body.scene-physio {
+  --active-primary: var(--physio-primary);
+  --active-secondary: var(--physio-secondary);
+  --active-glow: var(--physio-glow);
 }
 
 * {
@@ -16,297 +34,518 @@
 
 body {
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 70%);
+  background: var(--bg-dark);
   color: var(--text-main);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  padding: 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
   overflow-x: hidden;
+  transition: background 0.8s ease;
 }
 
-.stage {
-  width: 100%;
-  max-width: 460px;
+/* Fundo ambiente */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.45;
+  transition: background 1s ease, transform 1.2s ease;
+}
+
+.orb-1 {
+  width: 420px;
+  height: 420px;
+  top: -100px;
+  left: -80px;
+  background: var(--active-primary);
+}
+
+.orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -90px;
+  right: -60px;
+  background: var(--active-secondary);
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+#particlesCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Container e Cartão */
+.container {
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 560px;
 }
 
-.screen {
-  display: none;
-  animation: fadeIn 0.45s ease;
+.card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  padding: 2.25rem 2rem;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65),
+              0 0 45px -10px var(--active-glow);
+  transition: box-shadow 0.8s ease, border-color 0.8s ease;
 }
 
-.screen.active {
-  display: block;
+/* Botão discreto de edição */
+.edit-toggle {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
+.card:hover .edit-toggle,
+.edit-toggle:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.edit-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .edit-toggle {
+    opacity: 0.75;
     transform: translateY(0);
   }
 }
 
-/* Envelope */
-.envelope {
-  width: 100%;
-  min-height: 270px;
-  background: linear-gradient(145deg, #273549, #172033);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 32px 24px;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+/* Cabeçalho */
+.card-header {
+  text-align: center;
+  margin-bottom: 1rem;
 }
 
-.envelope:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-}
-
-.envelope-flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 90px;
-  background: linear-gradient(180deg, rgba(249, 115, 22, 0.22), transparent);
-  clip-path: polygon(0 0, 50% 100%, 100% 0);
-}
-
-.envelope-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: 28px;
-}
-
-.envelope-tag {
+.act-badge {
+  display: inline-block;
   font-size: 0.75rem;
-  letter-spacing: 2px;
-  color: var(--accent);
   font-weight: 700;
-}
-
-.envelope-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.envelope-hint {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-}
-
-/* Bilhete / Cartão */
-.ticket {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 28px 24px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-}
-
-.ticket-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 18px;
-  border-bottom: 1px dashed var(--border);
-  margin-bottom: 20px;
-}
-
-.badge {
-  background: rgba(249, 115, 22, 0.16);
-  color: var(--accent);
-  padding: 5px 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--active-primary);
+  margin-bottom: 0.85rem;
+  transition: color 0.6s ease, border-color 0.6s ease;
+}
+
+.recipient-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.1rem, 5vw, 2.75rem);
   font-weight: 700;
-  letter-spacing: 1px;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff 25%, var(--active-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.35rem;
 }
 
-.flight-code {
-  font-size: 0.8rem;
+.subtitle {
+  font-size: 0.92rem;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 400;
 }
 
-.route {
+/* Palco das Personagens */
+.stage-wrapper {
+  position: relative;
+  height: 275px;
+  margin: 0.75rem 0 1.25rem;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.05), rgba(9, 13, 22, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 22px;
+  justify-content: center;
 }
 
-.place {
+.stage-spotlight {
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 320px;
+  background: linear-gradient(180deg, var(--active-glow) 0%, transparent 85%);
+  clip-path: polygon(32% 0%, 68% 0%, 100% 100%, 0% 100%);
+  pointer-events: none;
+  transition: background 0.8s ease;
+}
+
+.character-scene {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.92) translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.place.align-right {
-  text-align: right;
+.character-scene.active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
 }
 
-.place strong {
-  font-size: 1.25rem;
+.character-svg {
+  width: 270px;
+  height: 260px;
+  overflow: visible;
 }
 
-.label {
-  font-size: 0.7rem;
-  letter-spacing: 1.2px;
-  color: var(--text-muted);
-  font-weight: 700;
+/* Animações Articuladas - Bailarina */
+.dancer-body {
+  transform-origin: 156px 248px;
+  animation: dancerSway 3.6s ease-in-out infinite;
 }
 
-.plane-divider {
-  font-size: 1.35rem;
-  color: var(--accent);
+.dancer-arm-left {
+  transform-origin: 149px 116px;
+  animation: armLeftGrace 3.6s ease-in-out infinite;
 }
 
-.details {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  background: rgba(15, 23, 42, 0.55);
-  padding: 14px;
-  border-radius: 14px;
-  margin-bottom: 20px;
+.dancer-arm-right {
+  transform-origin: 171px 116px;
+  animation: armRightGrace 3.6s ease-in-out infinite;
 }
 
-.details p {
-  margin-top: 4px;
-  font-weight: 600;
-  font-size: 0.95rem;
+.dancer-leg-raised {
+  transform-origin: 164px 166px;
+  animation: legPoise 3.6s ease-in-out infinite;
 }
 
-.invite-message {
-  line-height: 1.6;
-  color: #e2e8f0;
+.dancer-tutu {
+  transform-origin: 160px 162px;
+  animation: tutuFloat 3.6s ease-in-out infinite;
+}
+
+.floating-stars {
+  animation: twinkle 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes dancerSway {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+@keyframes armLeftGrace {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes armRightGrace {
+  0%, 100% { transform: rotate(4deg); }
+  50% { transform: rotate(-5deg); }
+}
+
+@keyframes legPoise {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+@keyframes tutuFloat {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  50% { transform: scaleX(1.04) scaleY(0.96); }
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.45; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(-4px); }
+}
+
+/* Animações Articuladas - Fisioterapeuta */
+.physio-body {
+  transform-origin: 160px 246px;
+  animation: physioBreathe 3.4s ease-in-out infinite;
+}
+
+.physio-arm-care {
+  transform-origin: 185px 118px;
+  animation: careGesture 3.4s ease-in-out infinite;
+}
+
+.care-wave {
+  animation: wavePulse 2.2s ease-out infinite;
+}
+
+.wave-2 {
+  animation-delay: 0.55s;
+}
+
+.physio-aura {
+  animation: auraFloat 4s ease-in-out infinite alternate;
+}
+
+@keyframes physioBreathe {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes careGesture {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-5deg); }
+}
+
+@keyframes wavePulse {
+  0% { opacity: 0.9; transform: translateX(0) scale(0.95); }
+  100% { opacity: 0; transform: translateX(8px) scale(1.12); }
+}
+
+@keyframes auraFloat {
+  0% { transform: translateY(2px); opacity: 0.45; }
+  100% { transform: translateY(-4px); opacity: 0.85; }
+}
+
+/* Mensagem Motivacional */
+.message-box {
+  text-align: center;
+  padding: 0 0.5rem;
+  margin-bottom: 1.65rem;
+}
+
+.message-text {
   font-size: 0.98rem;
-  margin-bottom: 24px;
+  line-height: 1.72;
+  color: #e2e8f0;
+  margin-bottom: 1rem;
 }
 
-.actions {
+.signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--active-primary);
+  transition: color 0.6s ease;
+}
+
+/* Rodapé e Controles */
+.card-footer {
   display: flex;
-  gap: 12px;
-  position: relative;
-  min-height: 48px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.btn {
+.scene-switcher {
+  display: inline-flex;
+  background: rgba(9, 13, 22, 0.65);
+  padding: 0.28rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.switch-btn {
   border: none;
-  border-radius: 12px;
-  padding: 12px 18px;
-  font-size: 0.95rem;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.switch-btn.active {
+  background: linear-gradient(135deg, var(--active-primary), var(--active-secondary));
+  color: #090d16;
+  box-shadow: 0 4px 15px var(--active-glow);
+}
+
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 0.52rem 1rem;
+  font-family: inherit;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.18s ease, background-color 0.2s ease, opacity 0.2s ease;
+  transition: background 0.25s ease, transform 0.2s ease;
 }
 
-.btn-yes {
-  flex: 1;
-  background: var(--accent);
-  color: #fff;
-}
-
-.btn-yes:hover {
-  background: var(--accent-hover);
+.replay-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
   transform: translateY(-1px);
 }
 
-.btn-no {
+/* Modal de Edição */
+.editor-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(5, 8, 15, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.editor-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.editor-content {
+  width: 100%;
+  max-width: 460px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 1.6rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.editor-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.close-editor {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#editorForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+#editorForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+#editorForm input,
+#editorForm textarea {
+  width: 100%;
+  background: rgba(9, 13, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  resize: vertical;
+}
+
+#editorForm input:focus,
+#editorForm textarea:focus {
+  outline: none;
+  border-color: var(--active-primary);
+}
+
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.btn-secondary,
+.btn-primary {
+  padding: 0.6rem 1.1rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-secondary {
   background: rgba(255, 255, 255, 0.08);
   color: var(--text-muted);
 }
 
-.btn-ghost {
-  margin-top: 14px;
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid rgba(249, 115, 22, 0.4);
+.btn-primary {
+  background: linear-gradient(135deg, var(--active-primary), var(--active-secondary));
+  color: #090d16;
 }
 
-.confirmed-box {
-  text-align: center;
-  padding: 18px;
-  border-radius: 16px;
-  background: rgba(34, 197, 94, 0.12);
-  border: 1px solid rgba(34, 197, 94, 0.35);
-}
-
-.confirmed-box h3 {
-  color: #4ade80;
-  margin-bottom: 6px;
-}
-
-.confirmed-box p {
-  color: #dcfce7;
-  font-size: 0.92rem;
-}
-
-.hidden {
-  display: none;
-}
-
-#confetti-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Contador Regressivo */
-.countdown-box {
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(249, 115, 22, 0.25);
-  border-radius: 14px;
-  padding: 14px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.time-unit {
-  background: rgba(30, 41, 59, 0.9);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px 4px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.time-unit strong {
-  font-size: 1.2rem;
-  color: var(--accent);
-  line-height: 1.2;
-}
-
-.time-unit span {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin-top: 2px;
+@media (max-width: 480px) {
+  .card {
+    padding: 1.85rem 1.25rem;
+  }
+  .card-footer {
+    justify-content: center;
+  }
 }

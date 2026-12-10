@@ -3,97 +3,286 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Convite Especial de Viagem</title>
+  <title>Para Lari Fonseca — Do Palco ao Cuidado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <main class="stage">
-    <!-- Etapa 1: Envelope interativo -->
-    <section id="envelope-screen" class="screen active">
-      <button id="open-envelope-btn" class="envelope" aria-label="Abrir convite">
-        <div class="envelope-flap"></div>
-        <div class="envelope-body">
-          <span class="envelope-tag">CONVITE ESPECIAL</span>
-          <p class="envelope-title">Clique para abrir</p>
-          <span class="envelope-hint">Sua passagem aguarda 🚗</span>
-        </div>
+<body class="scene-ballet">
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <canvas id="particlesCanvas"></canvas>
+
+  <main class="container">
+    <article class="card" id="motivationCard">
+      <button type="button" class="edit-toggle" id="editToggle" title="Personalizar mensagem">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+        <span>Editar Mensagem</span>
       </button>
-    </section>
 
-    <!-- Etapa 2: Cartão / Boarding Pass interativo -->
-    <section id="invite-screen" class="screen">
-      <article class="ticket">
-        <header class="ticket-header">
-          <span class="badge">BOARDING PASS</span>
-          <span class="flight-code">DESTINO • GRAMADO 2026</span>
-        </header>
+      <header class="card-header">
+        <span class="act-badge" id="actBadge">Ato I • A Leveza da Dança</span>
+        <h1 class="recipient-name" id="displayRecipient">Para Lari Fonseca</h1>
+        <p class="subtitle" id="displaySubtitle">Da disciplina do palco à arte de transformar vidas</p>
+      </header>
 
-        <div class="route">
-          <div class="place">
-            <span class="label">ORIGEM</span>
-            <strong id="origin-text">Florianópolis</strong>
-          </div>
-          <div class="plane-divider">🚗</div>
-          <div class="place align-right">
-            <span class="label">DESTINO</span>
-            <strong id="destination-text">Gramado</strong>
-          </div>
+      <!-- Palco das Ilustrações Animadas -->
+      <section class="stage-wrapper" aria-label="Palco animado">
+        <div class="stage-spotlight"></div>
+
+        <!-- CENA 1: BAILARINA -->
+        <div class="character-scene active" id="sceneBallet">
+          <svg class="character-svg ballet-svg" viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="balletGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f472b6" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="tutuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fbcfe8" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#f472b6" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#c084fc" stop-opacity="0.55" />
+              </linearGradient>
+              <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fde6d8" />
+                <stop offset="100%" stop-color="#f5c6aa" />
+              </linearGradient>
+              <linearGradient id="bodiceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+
+            <!-- Halo e órbita -->
+            <circle cx="160" cy="145" r="110" fill="url(#balletGlow)" />
+            <ellipse class="orbit-ring" cx="160" cy="252" rx="85" ry="14" stroke="#f472b6" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6" />
+            <ellipse cx="160" cy="252" rx="52" ry="8" fill="#f472b6" fill-opacity="0.18" />
+
+            <!-- Estrelas flutuantes -->
+            <g class="floating-stars" fill="#fbcfe8">
+              <circle cx="72" cy="88" r="2.2" />
+              <circle cx="248" cy="76" r="2.5" />
+              <circle cx="235" cy="175" r="1.8" />
+              <circle cx="84" cy="182" r="2" />
+              <path d="M95 55 L97 60 L102 62 L97 64 L95 69 L93 64 L88 62 L93 60 Z" opacity="0.85" />
+              <path d="M226 112 L227.5 116 L231.5 117.5 L227.5 119 L226 123 L224.5 119 L220.5 117.5 L224.5 116 Z" opacity="0.8" />
+            </g>
+
+            <!-- Corpo articulado da Bailarina -->
+            <g class="dancer-body">
+              <!-- Perna de apoio (en pointe) -->
+              <path d="M156 168 L153 212 L156 248" stroke="url(#skinGrad)" stroke-width="8.5" stroke-linecap="round" />
+              <!-- Sapatilha de ponta apoio -->
+              <path d="M152 238 L156 252 L160 238 Z" fill="#fbcfe8" />
+              <path d="M152 228 L160 233 M160 228 L152 233" stroke="#f472b6" stroke-width="1.3" />
+
+              <!-- Perna elevada (attitude / passê) -->
+              <g class="dancer-leg-raised">
+                <path d="M164 166 Q192 178 196 196 Q184 206 168 202" stroke="url(#skinGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <path d="M174 200 L163 203 L172 206 Z" fill="#fbcfe8" />
+              </g>
+
+              <!-- Tutu em camadas -->
+              <g class="dancer-tutu">
+                <ellipse cx="160" cy="162" rx="58" ry="16" fill="url(#tutuGrad)" />
+                <path d="M104 160 Q132 174 160 166 Q188 174 216 160 Q190 150 160 152 Q130 150 104 160 Z" fill="#fdf2f8" fill-opacity="0.55" />
+                <path d="M112 158 Q160 172 208 158" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.2" fill="none" />
+              </g>
+
+              <!-- Tronco / Collant -->
+              <path d="M148 114 L172 114 L168 156 L152 156 Z" fill="url(#bodiceGrad)" />
+              <path d="M148 114 Q160 122 172 114" stroke="#fbcfe8" stroke-width="1.5" fill="none" />
+
+              <!-- Braço esquerdo (port de bras elevado) -->
+              <g class="dancer-arm-left">
+                <path d="M149 116 Q124 92 138 62 Q146 50 156 46" stroke="url(#skinGrad)" stroke-width="6.5" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- Braço direito (port de bras aberto elegante) -->
+              <g class="dancer-arm-right">
+                <path d="M171 116 Q204 106 226 88 Q234 82 240 78" stroke="url(#skinGrad)" stroke-width="6.5" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- Pescoço e Cabeça -->
+              <rect x="156.5" y="101" width="7" height="14" rx="3.5" fill="url(#skinGrad)" />
+              <circle cx="160" cy="91" r="13" fill="url(#skinGrad)" />
+
+              <!-- Cabelo e Coque de Bailarina -->
+              <circle cx="160" cy="75" r="7.5" fill="#2e1d26" />
+              <path d="M147 90 C147 80, 173 80, 173 90 C170 84, 150 84, 147 90 Z" fill="#2e1d26" />
+              <path d="M153 79 Q160 82 167 79" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round" fill="none" />
+            </g>
+          </svg>
         </div>
 
-        <div class="details">
-          <div>
-            <span class="label">DATA</span>
-            <p id="date-text">19 a 22 de Dezembro</p>
-          </div>
-          <div>
-            <span class="label">CONVIDADA</span>
-            <p id="guest-text">Larissa Fonseca</p>
-          </div>
-        </div>
-        <!-- Contador regressivo até o dia 19 -->
-        <div class="countdown-box">
-          <span class="label">CONTAGEM REGRESSIVA PARA O EMBARQUE</span>
-          <div id="countdown" class="countdown-grid">
-            <div class="time-unit">
-              <strong id="cd-days">00</strong>
-              <span>dias</span>
-            </div>
-            <div class="time-unit">
-              <strong id="cd-hours">00</strong>
-              <span>horas</span>
-            </div>
-            <div class="time-unit">
-              <strong id="cd-minutes">00</strong>
-              <span>min</span>
-            </div>
-            <div class="time-unit">
-              <strong id="cd-seconds">00</strong>
-              <span>seg</span>
-            </div>
-          </div>
-        </div>
+        <!-- CENA 2: FISIOTERAPEUTA -->
+        <div class="character-scene" id="scenePhysio">
+          <svg class="character-svg physio-svg" viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="physioGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <linearGradient id="scrubGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#06b6d4" />
+                <stop offset="100%" stop-color="#0d9488" />
+              </linearGradient>
+              <linearGradient id="skinPhysio" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fde6d8" />
+                <stop offset="100%" stop-color="#f5c6aa" />
+              </linearGradient>
+            </defs>
 
-        <p id="message-text" class="invite-message">
-          Prepare as malas! Reservei esses dias para curtirmos juntos, 
-          descobrirmos lugares incríveis em Gramado e vivermos momentos únicos. 
-          Bora embarcar nessa e realizar o seu sonho de ir para lá?
+            <!-- Halo de cuidado e movimento -->
+            <circle cx="160" cy="148" r="112" fill="url(#physioGlow)" />
+            <ellipse cx="160" cy="256" rx="74" ry="11" fill="#22d3ee" fill-opacity="0.16" />
+
+            <!-- Coluna / Elementos anatômicos sutis ao fundo -->
+            <g class="physio-aura" opacity="0.55">
+              <path d="M74 95 Q64 125 74 155 Q82 180 72 205" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 5" fill="none" />
+              <circle cx="74" cy="110" r="3" fill="#22d3ee" />
+              <circle cx="70" cy="135" r="3.5" fill="#2dd4bf" />
+              <circle cx="75" cy="160" r="3" fill="#22d3ee" />
+              <circle cx="75" cy="185" r="2.5" fill="#2dd4bf" />
+
+              <!-- Pulso vital / Movimento -->
+              <path d="M222 112 L232 112 L237 98 L244 124 L250 106 L255 112 L266 112" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </g>
+
+            <!-- Corpo da Fisioterapeuta -->
+            <g class="physio-body">
+              <!-- Calça scrub -->
+              <path d="M144 184 L142 246 L155 246 L159 198 L163 198 L167 246 L180 246 L178 184 Z" fill="url(#scrubGrad)" />
+              <!-- Tênis confortáveis -->
+              <rect x="138" y="245" width="19" height="8" rx="4" fill="#f8fafc" />
+              <rect x="165" y="245" width="19" height="8" rx="4" fill="#f8fafc" />
+
+              <!-- Blusa scrub interna -->
+              <path d="M143 114 L179 114 L182 186 L140 186 Z" fill="url(#scrubGrad)" />
+              <path d="M152 114 L161 128 L170 114" stroke="#0f172a" stroke-opacity="0.25" stroke-width="2" fill="none" />
+
+              <!-- Jaleco Branco -->
+              <path d="M138 114 L152 114 L155 196 L133 196 Z" fill="url(#coatGrad)" />
+              <path d="M184 114 L170 114 L167 196 L189 196 Z" fill="url(#coatGrad)" />
+              <!-- Lapelas do jaleco -->
+              <path d="M152 114 L146 136 L154 142" stroke="#94a3b8" stroke-width="1.3" fill="none" />
+              <path d="M170 114 L176 136 L168 142" stroke="#94a3b8" stroke-width="1.3" fill="none" />
+
+              <!-- Estetoscópio -->
+              <path d="M150 114 C146 138, 152 152, 161 152 C170 152, 176 138, 172 114" stroke="#334155" stroke-width="2.6" fill="none" />
+              <circle cx="161" cy="154" r="4.5" fill="#94a3b8" stroke="#334155" stroke-width="1.5" />
+
+              <!-- Braço esquerdo segurando prancheta -->
+              <g class="physio-arm-clipboard">
+                <path d="M137 118 Q122 142 135 160 L150 160" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <!-- Prancheta -->
+                <rect x="142" y="144" width="24" height="30" rx="3" transform="rotate(-8 142 144)" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5" />
+                <line x1="147" y1="152" x2="160" y2="150" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="148" y1="158" x2="161" y2="156" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="149" y1="164" x2="158" y2="162" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Braço direito com gesto acolhedor + ondas de energia/cuidado -->
+              <g class="physio-arm-care">
+                <path d="M185 118 Q208 134 222 122" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none" />
+                <circle cx="225" cy="120" r="4.5" fill="url(#skinPhysio)" />
+                <!-- Ondas de reabilitação/cuidado -->
+                <path class="care-wave wave-1" d="M233 112 Q241 120 233 128" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" fill="none" />
+                <path class="care-wave wave-2" d="M240 107 Q251 120 240 133" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- Pescoço e Cabeça -->
+              <rect x="157" y="100" width="8" height="15" rx="4" fill="url(#skinPhysio)" />
+              <circle cx="161" cy="89" r="14" fill="url(#skinPhysio)" />
+
+              <!-- Sorriso acolhedor -->
+              <path d="M156 93 Q161 97 166 93" stroke="#9a5b48" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+              <!-- Cabelo preso elegante com mecha lateral -->
+              <circle cx="161" cy="72" r="7" fill="#2e1d26" />
+              <path d="M147 89 C146 76, 176 76, 175 89 C171 82, 151 82, 147 89 Z" fill="#2e1d26" />
+              <path d="M173 84 Q179 96 175 108" stroke="#2e1d26" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Mensagem Motivacional -->
+      <section class="message-box">
+        <p class="message-text" id="displayMessage">
+          Quem conhece a arte do balé sabe que cada movimento leve exige força, disciplina e entrega silenciosa. Hoje, você leva essa mesma sensibilidade para a fisioterapia — ajudando outras pessoas a reencontrarem o próprio equilíbrio, o movimento e a liberdade. Que nunca falte brilho nos seus passos nem propósito nas suas mãos!
         </p>
+        <p class="signature" id="displaySignature">Com admiração e carinho ✨</p>
+      </section>
 
-        <div class="actions" id="action-buttons">
-          <button id="yes-btn" class="btn btn-yes">Bora! Eu topo ✨</button>
-          <button id="no-btn" class="btn btn-no">Não posso ir</button>
+      <!-- Controles da Cena -->
+      <footer class="card-footer">
+        <div class="scene-switcher" role="group" aria-label="Alternar cena">
+          <button type="button" class="switch-btn active" id="btnBallet">
+            Ato I: Bailarina
+          </button>
+          <button type="button" class="switch-btn" id="btnPhysio">
+            Ato II: Fisioterapeuta
+          </button>
         </div>
 
-        <div id="confirmed-box" class="confirmed-box hidden">
-          <h3>Partiu! Viagem confirmada para dia 19/12 🎉</h3>
-          <p>Já estou contando os dias para essa viagem com você.</p>
-          <button id="reset-btn" class="btn btn-ghost">Ver convite novamente</button>
+        <button type="button" class="replay-btn" id="btnReplay">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          <span>Rever Animação</span>
+        </button>
+      </footer>
+    </article>
+
+    <!-- Painel Discreto de Edição -->
+    <aside class="editor-modal" id="editorModal" aria-hidden="true">
+      <div class="editor-content">
+        <div class="editor-header">
+          <h2>Personalizar Mensagem</h2>
+          <button type="button" class="close-editor" id="closeEditor">&times;</button>
         </div>
-      </article>
-    </section>
+        <form id="editorForm">
+          <label>
+            Destinatária
+            <input type="text" id="inputRecipient" value="Para Lari Fonseca" />
+          </label>
+          <label>
+            Subtítulo
+            <input type="text" id="inputSubtitle" value="Da disciplina do palco à arte de transformar vidas" />
+          </label>
+          <label>
+            Mensagem de Motivação
+            <textarea id="inputMessage" rows="5">Quem conhece a arte do ballet sabe que cada movimento leve exige força, disciplina, dedicação e muito treino. Hoje, você leva essa mesma sensibilidade para a fisioterapia ajudando outras pessoas a reencontrarem o próprio equilíbrio, o movimento e a liberdade, fazendo o que você mais gosta. Sei que às vezes podem aparecer dias difíceis tanto no ballet quanto na sua faculdade, mas saiba que você vai sempre passar de cabeça erguida por eles, pois tem amor e brilho no olhar pelos caminhos que escolheu trilhar. Também não posso esquecer do seu serviço, onde entrou sem experiência e nervosa, e hoje já sabe bastante coisa e tem uma admiração gigante lá dentro.
+Que nunca falte brilho nos seus passos nem propósito nas suas mãos!
+Te amo e tenho muito orgulho de você por ter finalizado mais um ano de faculdade, ballet e serviço.</textarea>
+          </label>
+          <label>
+            Assinatura
+            <input type="text" id="inputSignature" value="Com admiração e carinho ✨" />
+          </label>
+          <div class="editor-actions">
+            <button type="button" class="btn-secondary" id="resetDefault">Restaurar Padrão</button>
+            <button type="submit" class="btn-primary">Salvar Alterações</button>
+          </div>
+        </form>
+      </div>
+    </aside>
   </main>
 
-  <canvas id="confetti-canvas"></canvas>
   <script src="script.js"></script>
 </body>
 </html>
