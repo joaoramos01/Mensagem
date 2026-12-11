@@ -19,13 +19,22 @@
   <canvas id="particlesCanvas"></canvas>
 
   <main class="container">
+    <!-- Foto Lateral Esquerda (Ato I - Bailarina) -->
+    <aside class="side-photo side-left visible" id="sidePhotoBallet" aria-hidden="false">
+      <div class="side-photo-card ballet-side">
+        <img src="Foto Bailarina.png" alt="Lari no ballet" />
+        <span class="side-caption">Ato I • Ballet</span>
+      </div>
+    </aside>
+
+    <!-- Cartão Principal -->
     <article class="card" id="motivationCard">
       <button type="button" class="edit-toggle" id="editToggle" title="Personalizar mensagem">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 20h9" />
           <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
         </svg>
-        <!--<span>Editar Mensagem</span>-->
+        <span>Editar Mensagem</span>
       </button>
 
       <header class="card-header">
@@ -37,6 +46,7 @@
       <!-- Palco das Ilustrações Animadas -->
       <section class="stage-wrapper" aria-label="Palco animado">
         <div class="stage-spotlight"></div>
+        <div class="stage-transition-veil" id="stageVeil"></div>
 
         <!-- CENA 1: BAILARINA -->
         <div class="character-scene active" id="sceneBallet">
@@ -61,12 +71,10 @@
               </linearGradient>
             </defs>
 
-            <!-- Halo e órbita -->
             <circle cx="160" cy="145" r="110" fill="url(#balletGlow)" />
             <ellipse class="orbit-ring" cx="160" cy="252" rx="85" ry="14" stroke="#f472b6" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6" />
             <ellipse cx="160" cy="252" rx="52" ry="8" fill="#f472b6" fill-opacity="0.18" />
 
-            <!-- Estrelas flutuantes -->
             <g class="floating-stars" fill="#fbcfe8">
               <circle cx="72" cy="88" r="2.2" />
               <circle cx="248" cy="76" r="2.5" />
@@ -76,46 +84,36 @@
               <path d="M226 112 L227.5 116 L231.5 117.5 L227.5 119 L226 123 L224.5 119 L220.5 117.5 L224.5 116 Z" opacity="0.8" />
             </g>
 
-            <!-- Corpo articulado da Bailarina -->
             <g class="dancer-body">
-              <!-- Perna de apoio (en pointe) -->
               <path d="M156 168 L153 212 L156 248" stroke="url(#skinGrad)" stroke-width="8.5" stroke-linecap="round" />
-              <!-- Sapatilha de ponta apoio -->
               <path d="M152 238 L156 252 L160 238 Z" fill="#fbcfe8" />
               <path d="M152 228 L160 233 M160 228 L152 233" stroke="#f472b6" stroke-width="1.3" />
 
-              <!-- Perna elevada (attitude / passê) -->
               <g class="dancer-leg-raised">
                 <path d="M164 166 Q192 178 196 196 Q184 206 168 202" stroke="url(#skinGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
                 <path d="M174 200 L163 203 L172 206 Z" fill="#fbcfe8" />
               </g>
 
-              <!-- Tutu em camadas -->
               <g class="dancer-tutu">
                 <ellipse cx="160" cy="162" rx="58" ry="16" fill="url(#tutuGrad)" />
                 <path d="M104 160 Q132 174 160 166 Q188 174 216 160 Q190 150 160 152 Q130 150 104 160 Z" fill="#fdf2f8" fill-opacity="0.55" />
                 <path d="M112 158 Q160 172 208 158" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.2" fill="none" />
               </g>
 
-              <!-- Tronco / Collant -->
               <path d="M148 114 L172 114 L168 156 L152 156 Z" fill="url(#bodiceGrad)" />
               <path d="M148 114 Q160 122 172 114" stroke="#fbcfe8" stroke-width="1.5" fill="none" />
 
-              <!-- Braço esquerdo (port de bras elevado) -->
               <g class="dancer-arm-left">
                 <path d="M149 116 Q124 92 138 62 Q146 50 156 46" stroke="url(#skinGrad)" stroke-width="6.5" stroke-linecap="round" fill="none" />
               </g>
 
-              <!-- Braço direito (port de bras aberto elegante) -->
               <g class="dancer-arm-right">
                 <path d="M171 116 Q204 106 226 88 Q234 82 240 78" stroke="url(#skinGrad)" stroke-width="6.5" stroke-linecap="round" fill="none" />
               </g>
 
-              <!-- Pescoço e Cabeça -->
               <rect x="156.5" y="101" width="7" height="14" rx="3.5" fill="url(#skinGrad)" />
               <circle cx="160" cy="91" r="13" fill="url(#skinGrad)" />
 
-              <!-- Cabelo e Coque de Bailarina -->
               <circle cx="160" cy="75" r="7.5" fill="#2e1d26" />
               <path d="M147 90 C147 80, 173 80, 173 90 C170 84, 150 84, 147 90 Z" fill="#2e1d26" />
               <path d="M153 79 Q160 82 167 79" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round" fill="none" />
@@ -145,11 +143,9 @@
               </linearGradient>
             </defs>
 
-            <!-- Halo de cuidado e movimento -->
             <circle cx="160" cy="148" r="112" fill="url(#physioGlow)" />
             <ellipse cx="160" cy="256" rx="74" ry="11" fill="#22d3ee" fill-opacity="0.16" />
 
-            <!-- Coluna / Elementos anatômicos sutis ao fundo -->
             <g class="physio-aura" opacity="0.55">
               <path d="M74 95 Q64 125 74 155 Q82 180 72 205" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 5" fill="none" />
               <circle cx="74" cy="110" r="3" fill="#22d3ee" />
@@ -157,60 +153,45 @@
               <circle cx="75" cy="160" r="3" fill="#22d3ee" />
               <circle cx="75" cy="185" r="2.5" fill="#2dd4bf" />
 
-              <!-- Pulso vital / Movimento -->
               <path d="M222 112 L232 112 L237 98 L244 124 L250 106 L255 112 L266 112" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
             </g>
 
-            <!-- Corpo da Fisioterapeuta -->
             <g class="physio-body">
-              <!-- Calça scrub -->
               <path d="M144 184 L142 246 L155 246 L159 198 L163 198 L167 246 L180 246 L178 184 Z" fill="url(#scrubGrad)" />
-              <!-- Tênis confortáveis -->
               <rect x="138" y="245" width="19" height="8" rx="4" fill="#f8fafc" />
               <rect x="165" y="245" width="19" height="8" rx="4" fill="#f8fafc" />
 
-              <!-- Blusa scrub interna -->
               <path d="M143 114 L179 114 L182 186 L140 186 Z" fill="url(#scrubGrad)" />
               <path d="M152 114 L161 128 L170 114" stroke="#0f172a" stroke-opacity="0.25" stroke-width="2" fill="none" />
 
-              <!-- Jaleco Branco -->
               <path d="M138 114 L152 114 L155 196 L133 196 Z" fill="url(#coatGrad)" />
               <path d="M184 114 L170 114 L167 196 L189 196 Z" fill="url(#coatGrad)" />
-              <!-- Lapelas do jaleco -->
               <path d="M152 114 L146 136 L154 142" stroke="#94a3b8" stroke-width="1.3" fill="none" />
               <path d="M170 114 L176 136 L168 142" stroke="#94a3b8" stroke-width="1.3" fill="none" />
 
-              <!-- Estetoscópio -->
               <path d="M150 114 C146 138, 152 152, 161 152 C170 152, 176 138, 172 114" stroke="#334155" stroke-width="2.6" fill="none" />
               <circle cx="161" cy="154" r="4.5" fill="#94a3b8" stroke="#334155" stroke-width="1.5" />
 
-              <!-- Braço esquerdo segurando prancheta -->
               <g class="physio-arm-clipboard">
                 <path d="M137 118 Q122 142 135 160 L150 160" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                <!-- Prancheta -->
                 <rect x="142" y="144" width="24" height="30" rx="3" transform="rotate(-8 142 144)" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5" />
                 <line x1="147" y1="152" x2="160" y2="150" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" />
                 <line x1="148" y1="158" x2="161" y2="156" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
                 <line x1="149" y1="164" x2="158" y2="162" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
               </g>
 
-              <!-- Braço direito com gesto acolhedor + ondas de energia/cuidado -->
               <g class="physio-arm-care">
                 <path d="M185 118 Q208 134 222 122" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none" />
                 <circle cx="225" cy="120" r="4.5" fill="url(#skinPhysio)" />
-                <!-- Ondas de reabilitação/cuidado -->
                 <path class="care-wave wave-1" d="M233 112 Q241 120 233 128" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" fill="none" />
                 <path class="care-wave wave-2" d="M240 107 Q251 120 240 133" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" fill="none" />
               </g>
 
-              <!-- Pescoço e Cabeça -->
               <rect x="157" y="100" width="8" height="15" rx="4" fill="url(#skinPhysio)" />
               <circle cx="161" cy="89" r="14" fill="url(#skinPhysio)" />
 
-              <!-- Sorriso acolhedor -->
               <path d="M156 93 Q161 97 166 93" stroke="#9a5b48" stroke-width="1.8" stroke-linecap="round" fill="none" />
 
-              <!-- Cabelo preso elegante com mecha lateral -->
               <circle cx="161" cy="72" r="7" fill="#2e1d26" />
               <path d="M147 89 C146 76, 176 76, 175 89 C171 82, 151 82, 147 89 Z" fill="#2e1d26" />
               <path d="M173 84 Q179 96 175 108" stroke="#2e1d26" stroke-width="3.2" stroke-linecap="round" fill="none" />
@@ -219,12 +200,27 @@
         </div>
       </section>
 
-      <!-- Mensagem Motivacional -->
+      <!-- Mensagem Motivacional em Parágrafos + Girassol -->
       <section class="message-box">
-        <p class="message-text" id="displayMessage">
-          Quem conhece a arte do balé sabe que cada movimento leve exige força, disciplina e entrega silenciosa. Hoje, você leva essa mesma sensibilidade para a fisioterapia — ajudando outras pessoas a reencontrarem o próprio equilíbrio, o movimento e a liberdade. Que nunca falte brilho nos seus passos nem propósito nas suas mãos!
-        </p>
-        <p class="signature" id="displaySignature">Com admiração e carinho ✨</p>
+        <div class="message-paragraphs" id="displayMessage"></div>
+
+        <div class="signature-row">
+          <svg class="sunflower-mini" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+            <g class="sunflower-petals">
+              <ellipse cx="24" cy="9" rx="4.5" ry="7.5" fill="#facc15" />
+              <ellipse cx="24" cy="39" rx="4.5" ry="7.5" fill="#facc15" />
+              <ellipse cx="9" cy="24" rx="7.5" ry="4.5" fill="#fbbf24" />
+              <ellipse cx="39" cy="24" rx="7.5" ry="4.5" fill="#fbbf24" />
+              <ellipse cx="13.4" cy="13.4" rx="4.5" ry="7.5" transform="rotate(-45 13.4 13.4)" fill="#fde047" />
+              <ellipse cx="34.6" cy="34.6" rx="4.5" ry="7.5" transform="rotate(-45 34.6 34.6)" fill="#fde047" />
+              <ellipse cx="34.6" cy="13.4" rx="4.5" ry="7.5" transform="rotate(45 34.6 13.4)" fill="#f59e0b" />
+              <ellipse cx="13.4" cy="34.6" rx="4.5" ry="7.5" transform="rotate(45 13.4 34.6)" fill="#f59e0b" />
+            </g>
+            <circle cx="24" cy="24" r="8.5" fill="#78350f" />
+            <circle cx="22" cy="22" r="2" fill="#b45309" opacity="0.7" />
+          </svg>
+          <p class="signature" id="displaySignature">Te amo e tenho muito orgulho de você por ter finalizado mais um ano de faculdade, ballet e serviço 🌻</p>
+        </div>
       </section>
 
       <!-- Controles da Cena -->
@@ -248,6 +244,76 @@
       </footer>
     </article>
 
+    <!-- Foto Lateral Direita (Ato II - Fisioterapeuta) -->
+    <aside class="side-photo side-right" id="sidePhotoPhysio" aria-hidden="true">
+      <div class="side-photo-card physio-side">
+        <img src="Ft lari.png" alt="Lari na fisioterapia" />
+        <span class="side-caption">Ato II • Fisio</span>
+      </div>
+    </aside>
+
+    <!-- Girassol Ilustrado na Lateral Oposta -->
+    <aside class="side-sunflower side-right visible" id="sideSunflower" aria-hidden="true">
+      <div class="side-sunflower-card">
+        <svg class="sunflower-art" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="sunCenterGrad" cx="45%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#92400e" />
+              <stop offset="70%" stop-color="#451a03" />
+              <stop offset="100%" stop-color="#290f02" />
+            </radialGradient>
+            <linearGradient id="petalGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="55%" stop-color="#facc15" />
+              <stop offset="100%" stop-color="#eab308" />
+            </linearGradient>
+            <linearGradient id="stemGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4ade80" />
+              <stop offset="100%" stop-color="#15803d" />
+            </linearGradient>
+          </defs>
+
+          <circle cx="80" cy="82" r="56" fill="#facc15" fill-opacity="0.14" />
+
+          <g class="sunflower-stem">
+            <path d="M80 124 Q76 168 82 206" stroke="url(#stemGreen)" stroke-width="6.5" stroke-linecap="round" fill="none" />
+            <path d="M78 162 Q48 148 42 166 Q58 176 78 166 Z" fill="url(#stemGreen)" />
+            <path d="M80 178 Q112 166 118 184 Q100 192 80 182 Z" fill="url(#stemGreen)" />
+          </g>
+
+          <g class="sunflower-head">
+            <g class="petals-layer">
+              <ellipse cx="80" cy="34" rx="8.5" ry="18" fill="url(#petalGold)" />
+              <ellipse cx="80" cy="130" rx="8.5" ry="18" fill="url(#petalGold)" />
+              <ellipse cx="32" cy="82" rx="18" ry="8.5" fill="url(#petalGold)" />
+              <ellipse cx="128" cy="82" rx="18" ry="8.5" fill="url(#petalGold)" />
+
+              <ellipse cx="46" cy="48" rx="8.5" ry="17" transform="rotate(-45 46 48)" fill="url(#petalGold)" />
+              <ellipse cx="114" cy="116" rx="8.5" ry="17" transform="rotate(-45 114 116)" fill="url(#petalGold)" />
+              <ellipse cx="114" cy="48" rx="8.5" ry="17" transform="rotate(45 114 48)" fill="url(#petalGold)" />
+              <ellipse cx="46" cy="116" rx="8.5" ry="17" transform="rotate(45 46 116)" fill="url(#petalGold)" />
+
+              <ellipse cx="61" cy="38" rx="7.5" ry="16" transform="rotate(-22.5 61 38)" fill="#fde047" />
+              <ellipse cx="99" cy="38" rx="7.5" ry="16" transform="rotate(22.5 99 38)" fill="#fde047" />
+              <ellipse cx="61" cy="126" rx="7.5" ry="16" transform="rotate(22.5 61 126)" fill="#fde047" />
+              <ellipse cx="99" cy="126" rx="7.5" ry="16" transform="rotate(-22.5 99 126)" fill="#fde047" />
+
+              <ellipse cx="36" cy="63" rx="16" ry="7.5" transform="rotate(-22.5 36 63)" fill="#facc15" />
+              <ellipse cx="36" cy="101" rx="16" ry="7.5" transform="rotate(22.5 36 101)" fill="#facc15" />
+              <ellipse cx="124" cy="63" rx="16" ry="7.5" transform="rotate(22.5 124 63)" fill="#facc15" />
+              <ellipse cx="124" cy="101" rx="16" ry="7.5" transform="rotate(-22.5 124 101)" fill="#facc15" />
+            </g>
+
+            <circle cx="80" cy="82" r="25" fill="url(#sunCenterGrad)" stroke="#fbbf24" stroke-width="2.5" />
+            <circle cx="73" cy="75" r="3" fill="#fde047" opacity="0.45" />
+            <circle cx="87" cy="77" r="2.2" fill="#fde047" opacity="0.35" />
+            <circle cx="76" cy="89" r="2.5" fill="#fde047" opacity="0.35" />
+          </g>
+        </svg>
+        <span class="side-caption">Sempre em busca da luz 🌻</span>
+      </div>
+    </aside>
+
     <!-- Painel Discreto de Edição -->
     <aside class="editor-modal" id="editorModal" aria-hidden="true">
       <div class="editor-content">
@@ -258,21 +324,19 @@
         <form id="editorForm">
           <label>
             Destinatária
-            <input type="text" id="inputRecipient" value="Para Lari Fonseca" />
+            <input type="text" id="inputRecipient" />
           </label>
           <label>
             Subtítulo
-            <input type="text" id="inputSubtitle" value="Da disciplina do palco à arte de transformar vidas" />
+            <input type="text" id="inputSubtitle" />
           </label>
           <label>
-            Mensagem de Motivação
-            <textarea id="inputMessage" rows="5">Quem conhece a arte do ballet sabe que cada movimento leve exige força, disciplina, dedicação e muito treino. Hoje, você leva essa mesma sensibilidade para a fisioterapia ajudando outras pessoas a reencontrarem o próprio equilíbrio, o movimento e a liberdade, fazendo o que você mais gosta. Sei que às vezes podem aparecer dias difíceis tanto no ballet quanto na sua faculdade, mas saiba que você vai sempre passar de cabeça erguida por eles, pois tem amor e brilho no olhar pelos caminhos que escolheu trilhar. Também não posso esquecer do seu serviço, onde entrou sem experiência e nervosa, e hoje já sabe bastante coisa e tem uma admiração gigante lá dentro.
-Que nunca falte brilho nos seus passos nem propósito nas suas mãos!
-Te amo e tenho muito orgulho de você por ter finalizado mais um ano de faculdade, ballet e serviço.</textarea>
+            Mensagem de Motivação (separe os parágrafos com uma linha em branco)
+            <textarea id="inputMessage" rows="7"></textarea>
           </label>
           <label>
-            Assinatura
-            <input type="text" id="inputSignature" value="Com admiração e carinho ✨" />
+            Frase Final / Assinatura
+            <input type="text" id="inputSignature" />
           </label>
           <div class="editor-actions">
             <button type="button" class="btn-secondary" id="resetDefault">Restaurar Padrão</button>

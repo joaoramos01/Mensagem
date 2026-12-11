@@ -42,7 +42,7 @@ body {
   justify-content: center;
   padding: 1.5rem;
   overflow-x: hidden;
-  transition: background 0.8s ease;
+  transition: background 1.1s ease;
 }
 
 /* Fundo ambiente */
@@ -59,7 +59,7 @@ body {
   border-radius: 50%;
   filter: blur(95px);
   opacity: 0.45;
-  transition: background 1s ease, transform 1.2s ease;
+  transition: background 1.2s ease, transform 1.4s ease;
 }
 
 .orb-1 {
@@ -92,16 +92,22 @@ body {
   pointer-events: none;
 }
 
-/* Container e Cartão */
+/* Container com Fotos Laterais, Girassol Ilustrado e Cartão Central */
 .container {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 560px;
+  max-width: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
 }
 
 .card {
   position: relative;
+  flex: 0 1 580px;
+  min-width: 0;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 28px;
@@ -110,7 +116,111 @@ body {
   -webkit-backdrop-filter: blur(22px);
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65),
               0 0 45px -10px var(--active-glow);
-  transition: box-shadow 0.8s ease, border-color 0.8s ease;
+  transition: box-shadow 1.1s ease, border-color 1.1s ease;
+}
+
+/* Fotos Laterais */
+.side-photo {
+  flex: 0 0 190px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-photo.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.side-photo-card {
+  background: rgba(15, 23, 42, 0.78);
+  border-radius: 22px;
+  padding: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+.ballet-side {
+  border-color: rgba(244, 114, 182, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(244, 114, 182, 0.2);
+}
+
+.physio-side {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(34, 211, 238, 0.2);
+}
+
+.side-photo-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 16px;
+  display: block;
+}
+
+.side-caption {
+  display: block;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  padding-bottom: 0.15rem;
+}
+
+/* Girassol Ilustrado na Lateral Oposta */
+.side-sunflower {
+  flex: 0 0 190px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-sunflower.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.side-sunflower.side-right {
+  order: 3;
+}
+
+.side-sunflower.side-left {
+  order: -1;
+}
+
+.side-sunflower-card {
+  background: rgba(15, 23, 42, 0.72);
+  border-radius: 22px;
+  padding: 0.75rem 0.55rem 0.6rem;
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5),
+              0 0 24px rgba(250, 204, 21, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sunflower-art {
+  width: 145px;
+  height: 195px;
+  overflow: visible;
+}
+
+.sunflower-head {
+  transform-origin: 80px 82px;
+  animation: sunflowerBreeze 5.5s ease-in-out infinite;
+}
+
+@keyframes sunflowerBreeze {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
 }
 
 /* Botão discreto de edição */
@@ -170,7 +280,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--active-primary);
   margin-bottom: 0.85rem;
-  transition: color 0.6s ease, border-color 0.6s ease;
+  transition: color 0.9s ease, border-color 0.9s ease, opacity 0.4s ease;
 }
 
 .recipient-name {
@@ -190,11 +300,11 @@ body {
   font-weight: 400;
 }
 
-/* Palco das Personagens */
+/* Palco das Personagens e Transição Suave */
 .stage-wrapper {
   position: relative;
-  height: 275px;
-  margin: 0.75rem 0 1.25rem;
+  height: 270px;
+  margin: 0.75rem 0 1.4rem;
   border-radius: 20px;
   background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.05), rgba(9, 13, 22, 0.45));
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -214,7 +324,21 @@ body {
   background: linear-gradient(180deg, var(--active-glow) 0%, transparent 85%);
   clip-path: polygon(32% 0%, 68% 0%, 100% 100%, 0% 100%);
   pointer-events: none;
-  transition: background 0.8s ease;
+  transition: background 1.1s ease;
+}
+
+.stage-transition-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.55s ease;
+}
+
+.stage-transition-veil.flash {
+  opacity: 1;
 }
 
 .character-scene {
@@ -224,21 +348,24 @@ body {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transform: scale(0.92) translateY(14px);
+  filter: blur(6px);
+  transform: scale(0.94) translateY(10px);
   pointer-events: none;
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .character-scene.active {
   opacity: 1;
+  filter: blur(0px);
   transform: scale(1) translateY(0);
   pointer-events: auto;
 }
 
 .character-svg {
-  width: 270px;
-  height: 260px;
+  width: 265px;
+  height: 255px;
   overflow: visible;
 }
 
@@ -345,27 +472,63 @@ body {
   100% { transform: translateY(-4px); opacity: 0.85; }
 }
 
-/* Mensagem Motivacional */
+/* Mensagem Motivacional em Parágrafos + Girassol */
 .message-box {
-  text-align: center;
-  padding: 0 0.5rem;
+  text-align: left;
+  padding: 0 0.45rem;
   margin-bottom: 1.65rem;
 }
 
-.message-text {
-  font-size: 0.98rem;
+.message-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.message-paragraphs p {
+  font-size: 0.95rem;
   line-height: 1.72;
   color: #e2e8f0;
-  margin-bottom: 1rem;
+}
+
+.message-paragraphs p.highlight-line {
+  text-align: center;
+  font-weight: 600;
+  color: #f8fafc;
+  padding-top: 0.2rem;
+}
+
+.signature-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sunflower-mini {
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.35));
+}
+
+.sunflower-petals {
+  transform-origin: 24px 24px;
+  animation: sunflowerSpin 18s linear infinite;
+}
+
+@keyframes sunflowerSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .signature {
+  text-align: center;
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 1.25rem;
+  font-size: 1.24rem;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--active-primary);
-  transition: color 0.6s ease;
+  transition: color 0.9s ease;
 }
 
 /* Rodapé e Controles */
@@ -397,7 +560,7 @@ body {
   padding: 0.48rem 0.95rem;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.35s ease;
 }
 
 .switch-btn.active {
@@ -450,7 +613,7 @@ body {
 
 .editor-content {
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   background: #0f172a;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 22px;
@@ -504,6 +667,7 @@ body {
   color: #fff;
   font-family: inherit;
   font-size: 0.88rem;
+  line-height: 1.5;
   resize: vertical;
 }
 
@@ -539,6 +703,32 @@ body {
 .btn-primary {
   background: linear-gradient(135deg, var(--active-primary), var(--active-secondary));
   color: #090d16;
+}
+
+@media (max-width: 960px) {
+  .container {
+    flex-direction: column;
+    max-width: 600px;
+  }
+
+  .side-photo {
+    display: none;
+    flex: none;
+    width: 100%;
+    max-width: 240px;
+  }
+
+  .side-photo.visible {
+    display: block;
+  }
+
+  .side-photo-card img {
+    height: 170px;
+  }
+
+  .side-sunflower {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
